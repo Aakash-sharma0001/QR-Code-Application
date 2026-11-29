@@ -1,0 +1,107 @@
+/* ── Google Font ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap');
+
+/* ── CSS Design Tokens ── */
+:root {
+  /* Sidebar / header dimensions */
+  --sidebar-w: 220px;
+  --header-h:  56px;
+
+  /* Colors */
+  --blue-50:  #EFF6FF;
+  --blue-200: #BFDBFE;
+  --blue-400: #60A5FA;
+  --blue-500: #2563EB;
+  --blue-600: #1D4ED8;
+
+  /* Backgrounds */
+  --bg-app:     #F3F6FB;
+  --bg-card:    #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-hover:   #F9FAFB;
+
+  /* Text */
+  --text-primary:   #111827;
+  --text-secondary: #374151;
+  --text-muted:     #9CA3AF;
+
+  /* Border */
+  --border: #E5E7EB;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transition */
+  --transition: 0.15s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+
+  /* Extended blues */
+  --blue-700: #1e40af;
+
+  /* Greens */
+  --green-100: #DCFCE7;
+  --green-600: #16A34A;
+
+  /* Light border */
+  --border-light: #F3F4F6;
+
+  /* Monospace font */
+  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+}
+
+/* Tablet: narrower sidebar */
+@media (max-width: 1024px) and (min-width: 769px) {
+  :root {
+    --sidebar-w: 64px;
+  }
+}
+
+/* Mobile: sidebar is off-canvas, treated as 0 width */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-w: 0px;
+    --header-h: 52px;
+  }
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove default button/anchor styles */
+button { font-family: inherit; }
+a      { text-decoration: none; color: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #D1D5DB; }
+
+/* ── Fade-in animation for pages ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade { animation: fadeIn 0.25s ease-out both; }
+
+/* ── Print styles ── */
+@media print {
+  .sidebar, header { display: none !important; }
+  body { background: white; }
+}
