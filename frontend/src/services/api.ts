@@ -12,7 +12,7 @@ PublicEmergencyData,
 ApiResponse,
 } from "../types";
 
-const BASE_URL = "https://qr-code-application-production.up.railway.app";
+const BASE_URL = "";
 
 const api = axios.create({
 baseURL: BASE_URL,
